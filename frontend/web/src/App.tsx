@@ -30,20 +30,23 @@ export default function App() {
   }, [])
 
   return (
-    <main>
-      <header>
+    <div className="marco">
+      <aside className="lateral">
         <h1>Orientador Social</h1>
-        <p>Orienta sobre Fonasa, Registro Social de Hogares, bonos y vivienda. No realiza trámites ni indica si tienes derecho a un beneficio.</p>
+        <p className="lema">Fonasa, Registro Social de Hogares, bonos y vivienda</p>
         <nav aria-label="Páginas">
           {Object.entries(PAGINAS).map(([clave, nombre]) => (
             <a key={clave} href={`#/${clave}`} aria-current={clave === pagina ? 'page' : undefined}>{nombre}</a>
           ))}
         </nav>
-      </header>
-      {/* Las páginas se ocultan en vez de desmontarse: al volver se conserva lo escrito y la respuesta */}
-      <div hidden={pagina !== 'consultar'}><Consulta codigo={codigo} /></div>
-      <div hidden={pagina !== 'historial'}><PanelHistorial codigo={codigo} alCambiar={cambiar} /></div>
-      <div hidden={pagina !== 'acerca'}><Acerca /></div>
-    </main>
+        <p className="nota">Orienta: no realiza trámites ni indica si tienes derecho a un beneficio.</p>
+      </aside>
+      <main>
+        {/* Las páginas se ocultan en vez de desmontarse: al volver se conserva lo escrito y la respuesta */}
+        <div hidden={pagina !== 'consultar'}><Consulta codigo={codigo} /></div>
+        <div hidden={pagina !== 'historial'}><PanelHistorial codigo={codigo} alCambiar={cambiar} /></div>
+        <div hidden={pagina !== 'acerca'}><Acerca /></div>
+      </main>
+    </div>
   )
 }
