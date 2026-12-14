@@ -132,6 +132,17 @@ docker compose --profile dev stop frontend-dev
 
 Mientras ese servicio está encendido, http://localhost:5173 muestra la interfaz con recarga automática.
 
+## Demo y verificación del Gate 3
+
+Con la aplicación levantada:
+
+```bash
+venv/bin/python ensayo_demo.py --respaldo     # ensaya los 7 pasos, mide el tiempo y escribe el plan B
+venv/bin/python verificar_gate3.py --escribir # puntaje estimado y condiciones que no se compensan
+```
+
+El ensayo usa Gemini. Resultados: [docs/demo_respaldo.md](docs/demo_respaldo.md) y [docs/gate3.md](docs/gate3.md).
+
 ## Resultados medidos
 
 Con 22 preguntas, el 14 de diciembre de 2026:

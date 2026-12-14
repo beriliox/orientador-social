@@ -2,7 +2,7 @@
 
 Ejecutada el 14 de diciembre de 2026.
 
-- **Automáticas:** `venv/bin/python -m pytest -v` → 92 pruebas, todas pasan. Usan modelos simulados.
+- **Automáticas:** `venv/bin/python -m pytest -v` → 96 pruebas, todas pasan. Usan modelos simulados.
 - **Manuales:** contra la aplicación levantada con Docker y Gemini real.
 
 ## Cobertura del Gate 3
@@ -15,7 +15,7 @@ Ejecutada el 14 de diciembre de 2026.
 | R4 | Instrucciones de sistema y de persona separadas | `tests/test_prompts.py` (10) | Cumple |
 | R5 | 3 capas contra *prompt injection* | `tests/test_prevencion.py` (11), `tests/test_prompts.py` | Cumple |
 | R6 | Corpus, indexar sin duplicar y buscar | `tests/test_rag_indexer.py` (6), `--buscar` | Cumple; los documentos resumen información pública, no son simulados |
-| R7 | API con Pydantic, errores en un formato y `/docs` | `tests/test_api.py` (13) | Cumple |
+| R7 | API con Pydantic, errores en un formato y `/docs` | `tests/test_api.py` (14) | Cumple |
 | R8 | Pruebas de R4 a R7 sin llamar al modelo | `pytest` | Cumple |
 | R9 | README, diagramas y decisiones | `README.md`, `docs/decisiones.md` | Cumple |
 | R10 | Ninguna clave en el repositorio | Búsqueda en el historial de Git: 0 claves, `.env` nunca versionado | Cumple |
@@ -48,7 +48,7 @@ Ejecutada el 14 de diciembre de 2026.
 
 | Archivo | Pruebas | Qué cubre |
 |---|---|---|
-| `test_api.py` | 13 | Respuestas y errores de la API |
+| `test_api.py` | 14 | Respuestas y errores de la API |
 | `test_servicios.py` | 12 | Cálculos de Fonasa y del Registro Social de Hogares |
 | `test_prevencion.py` | 11 | Ataques y ocultado de RUT y correo |
 | `test_prompts.py` | 10 | Roles y delimitadores |
@@ -59,5 +59,6 @@ Ejecutada el 14 de diciembre de 2026.
 | `test_historial.py` | 6 | Base de datos |
 | `test_rag_indexer.py` | 6 | Indexación y búsqueda |
 | `test_agente.py` | 5 | Elección de herramientas y límite de pasos |
+| `test_gate3.py` | 3 | El ensayo de la demo y el verificador |
 
 La interfaz tiene además 8 pruebas propias (`npm test` dentro de Docker).
