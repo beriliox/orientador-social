@@ -1,0 +1,9 @@
+# Solo entra lo que la imagen necesita: así .env y las claves nunca quedan dentro
+*
+!requirements.txt
+!alembic.ini
+!src
+!api
+!migraciones
+!docs/corpus
+**/__pycache__

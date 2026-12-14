@@ -1,0 +1,46 @@
+name: orientador-social
+
+services:
+  api:
+    build: .
+    image: orientador-social/api:1.0
+    restart: unless-stopped
+    env_file: .env                 # la clave entra al arrancar, no queda en la imagen
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./docs/corpus:/app/docs/corpus:ro   # cambiar el corpus y reiniciar lo reindexa
+      - indice:/app/chroma_db               # vector store
+      - registros:/app/logs                 # logs/consultas.jsonl
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontal, datos]
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-orientador}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-orientador}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:                   # $$ deja que la variable la lea el contenedor
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [datos]              # sin puerto publicado: solo la API llega a la base
+
+networks:
+  frontal:
+  datos:
+
+volumes:
+  indice:
+  registros:
+  postgres_data:
