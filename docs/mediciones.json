@@ -1,0 +1,641 @@
+{
+ "fecha": "2026-12-14",
+ "que_es": "22 preguntas respondidas con 5 y con 3 secciones por consulta, contra Gemini real.",
+ "correcta": "Tomó la ruta esperada, incluyó el dato clave y citó la fuente cuando correspondía. Comprobación automática, una sola pasada.",
+ "resumen": {
+  "5 secciones": {
+   "preguntas": 22,
+   "correctas": 21,
+   "costo_total_usd": 0.022,
+   "costo_maximo_usd": 0.002211,
+   "segundos_min": 1.76,
+   "segundos_max": 24.66
+  },
+  "3 secciones": {
+   "preguntas": 22,
+   "correctas": 21,
+   "costo_total_usd": 0.0173,
+   "costo_maximo_usd": 0.001664,
+   "segundos_min": 0.71,
+   "segundos_max": 32.78
+  }
+ },
+ "respuestas": [
+  {
+   "n": 1,
+   "pregunta": "¿Cuánto entrega en total el subsidio de arriendo?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Subsidio de Arriendo de Vivienda entrega un subsidio total de 170 Unidades de Fomento (UF) [1]. En el llamado especial para personas mayores o con discapacidad, el monto máximo es de hasta 213 UF por beneficiario [2].",
+   "seg": 18.26,
+   "costo": 0.001373,
+   "tokens": {
+    "entrada": 3985,
+    "salida": 71
+   },
+   "secciones": 5
+  },
+  {
+   "n": 1,
+   "pregunta": "¿Cuánto entrega en total el subsidio de arriendo?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Subsidio de Arriendo de Vivienda entrega un subsidio total de 170 Unidades de Fomento (UF), entregado mensualmente con un tope de 4,2 UF (o de 4,9 UF en las comunas de Arica y Parinacota, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes) [1]. Por otro lado, el llamado especial para personas mayores o con discapacidad cuenta con un monto máximo de 213 UF por beneficiario, cofinanciando hasta el 90% del valor mensual del arriendo [2].",
+   "seg": 2.66,
+   "costo": 0.001101,
+   "tokens": {
+    "entrada": 2488,
+    "salida": 142
+   },
+   "secciones": 3
+  },
+  {
+   "n": 2,
+   "pregunta": "¿Cómo me inscribo en Fonasa?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "Para afiliarse a Fonasa, debe iniciar la solicitud de afiliación en el sitio web de Fonasa o en sus sucursales [1]. Para ello, se requiere presentar la cédula de identidad vigente y liquidación de sueldo, comprobante de pago de pensión o cotizaciones según corresponda [1]. La afiliación corresponde a personas que viven en el territorio nacional, independientes de su edad, sexo, género, nivel de ingresos o nacionalidad, y que no estén afiliadas a una Isapre ni a sistemas previsionales de las Fuerzas Armadas [1]. Puede confirmar o realizar este trámite en el sitio web fonasa.gob.cl o en las sucursales de Fonasa [1].",
+   "seg": 12.95,
+   "costo": 0.000882,
+   "tokens": {
+    "entrada": 1597,
+    "salida": 161
+   },
+   "secciones": 3
+  },
+  {
+   "n": 2,
+   "pregunta": "¿Cómo me inscribo en Fonasa?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "Para afiliarse a Fonasa, debe iniciar la solicitud de afiliación en el sitio web de Fonasa o en sus sucursales [1]. Los requisitos son vivir en el territorio nacional y no estar afiliado a una Isapre ni a sistemas previsionales de las Fuerzas Armadas (Capredena/Dipreca) [1]. Se requiere cédula de identidad vigente y liquidación de sueldo, comprobante de pago de pensión o cotizaciones según corresponda [1]. Puede confirmar y realizar este trámite en el sitio web fonasa.gob.cl o en las sucursales de Fonasa [1].",
+   "seg": 19.53,
+   "costo": 0.001025,
+   "tokens": {
+    "entrada": 2266,
+    "salida": 138
+   },
+   "secciones": 5
+  },
+  {
+   "n": 3,
+   "pregunta": "¿Qué es el Bono Logro Escolar?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Bono Logro Escolar es un beneficio monetario no postulable del Subsistema Chile Seguridades y Oportunidades destinado a estudiantes con excelente rendimiento académico [1].",
+   "seg": 20.01,
+   "costo": 0.000946,
+   "tokens": {
+    "entrada": 2753,
+    "salida": 48
+   },
+   "secciones": 5
+  },
+  {
+   "n": 3,
+   "pregunta": "¿Qué es el Bono Logro Escolar?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Bono Logro Escolar es un beneficio monetario no postulable del Subsistema Chile Seguridades y Oportunidades destinado a estudiantes con excelente rendimiento académico [1].",
+   "seg": 2.75,
+   "costo": 0.000651,
+   "tokens": {
+    "entrada": 1770,
+    "salida": 48
+   },
+   "secciones": 3
+  },
+  {
+   "n": 4,
+   "pregunta": "¿Cómo actualizo mi Registro Social de Hogares?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "Para actualizar el Registro Social de Hogares, debes realizar una solicitud de actualización de información autorreportada [1]. Los pasos son los siguientes:\n\n1. Ingresar a la Ventanilla Única Social con ClaveÚnica o acudir presencialmente al municipio [1].\n2. Seleccionar el módulo que se desea actualizar y modificar la información correspondiente (vivienda, educación, salud, ocupación e ingresos o cambio de domicilio) [1].\n3. Firmar la solicitud de actualización por parte del titular del dato y/o la jefatura de hogar [1].\n4. Cargar o presentar los documentos que fundamentan la modificación (como el Formulario de Solicitud de Actualización firmado, copia de cédula de identidad vigente y documentos de respaldo específicos) para la validación municipal [1].\n\nPuedes realizar este trámite en línea en el sitio web de la Ventanilla Única Social o de forma presencial en las municipalidades [1].",
+   "seg": 20.68,
+   "costo": 0.001136,
+   "tokens": {
+    "entrada": 2012,
+    "salida": 213
+   },
+   "secciones": 3
+  },
+  {
+   "n": 4,
+   "pregunta": "¿Cómo actualizo mi Registro Social de Hogares?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "Para actualizar la información aportada anteriormente en el Registro Social de Hogares, se debe ingresar a la Ventanilla Única Social con ClaveÚnica o acudir presencialmente al municipio, seleccionar el módulo que se desea modificar, firmar la solicitud de actualización y presentar o cargar los documentos que respaldan los cambios [1]. Para incorporar integrantes o realizar otros trámites de ingreso o modificación, se puede acceder a través de los mismos canales en línea o presenciales (municipalidades y oficinas de ChileAtiende) cumpliendo con los formularios y antecedentes requeridos [1, 2, 3].",
+   "seg": 10.66,
+   "costo": 0.001151,
+   "tokens": {
+    "entrada": 2720,
+    "salida": 134
+   },
+   "secciones": 5
+  },
+  {
+   "n": 5,
+   "pregunta": "Mi ingreso imponible es 500 mil, ¿qué tramo de Fonasa tengo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $500.000, te corresponde el Tramo B de Fonasa [1]. El tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 24.66,
+   "costo": 0.001841,
+   "tokens": {
+    "entrada": 5513,
+    "salida": 75
+   },
+   "secciones": 5
+  },
+  {
+   "n": 5,
+   "pregunta": "Mi ingreso imponible es 500 mil, ¿qué tramo de Fonasa tengo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible de 500 mil pesos y sin cargas, te corresponde el tramo B de Fonasa, ya que el tramo B comprende un ingreso imponible mensual menor o igual a $553.553 [1]. Ten en cuenta que el tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 6.99,
+   "costo": 0.001425,
+   "tokens": {
+    "entrada": 3883,
+    "salida": 104
+   },
+   "secciones": 3
+  },
+  {
+   "n": 6,
+   "pregunta": "Gano 700 mil pesos, ¿en qué tramo de Fonasa estoy?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $700.000 y sin cargas, te encuentras en el Tramo C, ya que este tramo corresponde a ingresos entre $553.554 y $808.187 [1]. Recuerda que el tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 17.49,
+   "costo": 0.001432,
+   "tokens": {
+    "entrada": 3881,
+    "salida": 107
+   },
+   "secciones": 3
+  },
+  {
+   "n": 6,
+   "pregunta": "Gano 700 mil pesos, ¿en qué tramo de Fonasa estoy?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso mensual de $700.000 pesos y sin cargas, te encuentras en el Tramo C de Fonasa [1]. El tramo del Registro Social de Hogares se determina de otra forma [1].",
+   "seg": 7.89,
+   "costo": 0.001917,
+   "tokens": {
+    "entrada": 5715,
+    "salida": 81
+   },
+   "secciones": 5
+  },
+  {
+   "n": 7,
+   "pregunta": "Gano 1 millón al mes, ¿qué tramo de Fonasa me corresponde?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $1.000.000, te corresponde el Tramo D [1]. El tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 15.65,
+   "costo": 0.001902,
+   "tokens": {
+    "entrada": 5716,
+    "salida": 75
+   },
+   "secciones": 5
+  },
+  {
+   "n": 7,
+   "pregunta": "Gano 1 millón al mes, ¿qué tramo de Fonasa me corresponde?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Le corresponde el tramo D, ya que su ingreso imponible mensual supera los $808.188 y el tramo del Registro Social de Hogares se determina de otra forma [1].",
+   "seg": 6.86,
+   "costo": 0.001352,
+   "tokens": {
+    "entrada": 3882,
+    "salida": 75
+   },
+   "secciones": 3
+  },
+  {
+   "n": 8,
+   "pregunta": "Gano 900 mil y tengo 4 cargas, ¿en qué tramo de Fonasa quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $900.000 y 4 cargas familiares, quedas en el Tramo C, ya que al tener 3 o más cargas se baja un tramo respecto al ingreso que supera los $808.188 [1]. Ten en cuenta que el tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 3.9,
+   "costo": 0.001445,
+   "tokens": {
+    "entrada": 3891,
+    "salida": 111
+   },
+   "secciones": 3
+  },
+  {
+   "n": 8,
+   "pregunta": "Gano 900 mil y tengo 4 cargas, ¿en qué tramo de Fonasa quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Quedas en el tramo C de Fonasa [1]. El tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 5.11,
+   "costo": 0.001988,
+   "tokens": {
+    "entrada": 6117,
+    "salida": 61
+   },
+   "secciones": 5
+  },
+  {
+   "n": 9,
+   "pregunta": "Gano 600 mil y tengo 3 cargas, ¿en qué tramo quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $600.000 y 3 cargas familiares, quedas en el tramo B de Fonasa, ya que al tener tres o más cargas se baja un tramo respecto al ingreso general [1]. El tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 14.65,
+   "costo": 0.001657,
+   "tokens": {
+    "entrada": 4506,
+    "salida": 122
+   },
+   "secciones": 5
+  },
+  {
+   "n": 9,
+   "pregunta": "Gano 600 mil y tengo 3 cargas, ¿en qué tramo quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso mensual de $600.000 y 3 cargas, quedas en el tramo B, ya que con 3 o más cargas se baja un tramo [1]. El tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 11.66,
+   "costo": 0.001383,
+   "tokens": {
+    "entrada": 3675,
+    "salida": 112
+   },
+   "secciones": 3
+  },
+  {
+   "n": 10,
+   "pregunta": "Gano 600 mil y tengo 3 cargas, ¿en qué tramo quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Con un ingreso imponible mensual de $600.000 y 3 cargas familiares, quedas en el Tramo B de Fonasa, ya que con tres o más cargas pasas al tramo anterior [1]. Recuerda que el tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 32.78,
+   "costo": 0.001664,
+   "tokens": {
+    "entrada": 4521,
+    "salida": 123
+   },
+   "secciones": 3
+  },
+  {
+   "n": 10,
+   "pregunta": "Gano 600 mil y tengo 3 cargas, ¿en qué tramo quedo?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "Quedas en el Tramo B, ya que con un ingreso imponible mensual de $600.000 y 3 o más cargas familiares pasas al Tramo B [1]. Ten en cuenta que el tramo del Registro Social de Hogares se determina de otra forma.",
+   "seg": 15.07,
+   "costo": 0.002211,
+   "tokens": {
+    "entrada": 6387,
+    "salida": 118
+   },
+   "secciones": 5
+  },
+  {
+   "n": 11,
+   "pregunta": "Somos 5 en mi casa y ganamos 1.500.000 en total, ¿cuánto es por persona?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "El ingreso por integrante es de 300.000 pesos al mes. Recuerda que la calificacion socioeconomica del Registro Social de Hogares la calcula el Estado considerando otros factores.",
+   "seg": 7.55,
+   "costo": 0.000599,
+   "tokens": {
+    "entrada": 1363,
+    "salida": 76
+   },
+   "secciones": 5
+  },
+  {
+   "n": 11,
+   "pregunta": "Somos 5 en mi casa y ganamos 1.500.000 en total, ¿cuánto es por persona?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "El ingreso por persona es de $300.000 al mes. Este es un cálculo del ingreso per cápita, pero ten en cuenta que la calificación socioeconómica del Registro Social de Hogares la calcula el Estado considerando más factores y datos del grupo familiar.",
+   "seg": 20.11,
+   "costo": 0.000636,
+   "tokens": {
+    "entrada": 1363,
+    "salida": 91
+   },
+   "secciones": 3
+  },
+  {
+   "n": 12,
+   "pregunta": "En mi hogar somos 3 y el ingreso total es 900 mil, ¿cuánto queda por integrante?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "El ingreso por integrante en tu hogar queda en 300.000 pesos al mes, al dividir el ingreso total de 900.000 entre las 3 personas.",
+   "seg": 4.6,
+   "costo": 0.000593,
+   "tokens": {
+    "entrada": 1350,
+    "salida": 75
+   },
+   "secciones": 3
+  },
+  {
+   "n": 12,
+   "pregunta": "En mi hogar somos 3 y el ingreso total es 900 mil, ¿cuánto queda por integrante?",
+   "ok": true,
+   "ruta": "calculo",
+   "respuesta": "El ingreso por integrante queda en 300.000 pesos al mes al dividir los 900.000 pesos del hogar entre los 3 integrantes.",
+   "seg": 5.39,
+   "costo": 0.000583,
+   "tokens": {
+    "entrada": 1350,
+    "salida": 71
+   },
+   "secciones": 5
+  },
+  {
+   "n": 13,
+   "pregunta": "Me rechazaron el Bono por Hijo y creo que es un error, quiero reclamar",
+   "ok": true,
+   "ruta": "reclamo",
+   "respuesta": "Lamento que le hayan rechazado el beneficio. El contexto no indica un procedimiento de reclamo específico para el Bono por Hijo [2]. Para consultas y atención sobre este beneficio, puede utilizar el canal de atención en el sitio web de ChileAtiende con ClaveÚnica, por videoatención, o de forma presencial en sucursales ChileAtiende, AFP, municipalidades o compañías de seguros [2].",
+   "seg": 15.85,
+   "costo": 0.001176,
+   "tokens": {
+    "entrada": 3112,
+    "salida": 97
+   },
+   "secciones": 5
+  },
+  {
+   "n": 13,
+   "pregunta": "Me rechazaron el Bono por Hijo y creo que es un error, quiero reclamar",
+   "ok": true,
+   "ruta": "reclamo",
+   "respuesta": "Lamento que le hayan rechazado el beneficio. El contexto no indica un procedimiento específico de reclamo para este caso, pero puede utilizar el sitio web de ChileAtiende con ClaveÚnica, videoatención, o acudir presencialmente a sucursales ChileAtiende, AFP, municipalidades o compañías de seguros, que son los canales de atención del beneficio [2].",
+   "seg": 11.37,
+   "costo": 0.00083,
+   "tokens": {
+    "entrada": 2026,
+    "salida": 89
+   },
+   "secciones": 3
+  },
+  {
+   "n": 14,
+   "pregunta": "Fonasa me cobró una cuenta que no corresponde, ¿dónde reclamo?",
+   "ok": false,
+   "ruta": "reclamo",
+   "respuesta": "Lamento que tenga este problema con el cobro de su cuenta. El contexto no contiene información sobre un procedimiento específico de reclamo para esta situación; para consultas y gestiones, el canal de atención es presencial en sucursales de Fonasa [1].",
+   "seg": 9.05,
+   "costo": 0.000632,
+   "tokens": {
+    "entrada": 1605,
+    "salida": 60
+   },
+   "secciones": 3
+  },
+  {
+   "n": 14,
+   "pregunta": "Fonasa me cobró una cuenta que no corresponde, ¿dónde reclamo?",
+   "ok": false,
+   "ruta": "reclamo",
+   "respuesta": "Comprendemos su molestia por el cobro de la cuenta que menciona. El contexto no entrega un canal especial de reclamos para esta situación; el canal de atención para la condonación de deudas en Fonasa es de forma presencial en sus sucursales [1].",
+   "seg": 6.43,
+   "costo": 0.000889,
+   "tokens": {
+    "entrada": 2380,
+    "salida": 70
+   },
+   "secciones": 5
+  },
+  {
+   "n": 15,
+   "pregunta": "¡Hola! Buenos días",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "¡Hola! Buenos días. ¿En qué te puedo ayudar hoy con temas de Fonasa, Registro Social de Hogares, bonos o vivienda?",
+   "seg": 6.76,
+   "costo": 0.000111,
+   "tokens": {
+    "entrada": 119,
+    "salida": 30
+   },
+   "secciones": 5
+  },
+  {
+   "n": 15,
+   "pregunta": "¡Hola! Buenos días",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "¡Hola! Buenos días. ¿En qué te puedo ayudar hoy con Fonasa, el Registro Social de Hogares, bonos o vivienda?",
+   "seg": 0.71,
+   "costo": 0.000108,
+   "tokens": {
+    "entrada": 119,
+    "salida": 29
+   },
+   "secciones": 3
+  },
+  {
+   "n": 16,
+   "pregunta": "Muchas gracias por la ayuda",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "¡De nada! Me alegra haberte podido ayudar. Si tienes más dudas sobre Fonasa, el Registro Social de Hogares, bonos o vivienda, aquí estaré para asistirte.",
+   "seg": 0.88,
+   "costo": 0.000133,
+   "tokens": {
+    "entrada": 119,
+    "salida": 39
+   },
+   "secciones": 3
+  },
+  {
+   "n": 16,
+   "pregunta": "Muchas gracias por la ayuda",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "¡De nada! Me alegra haberte podido ayudar. Si tienes más dudas sobre Fonasa, el Registro Social de Hogares, bonos o vivienda, aquí estaré para asistirte.",
+   "seg": 3.52,
+   "costo": 0.000133,
+   "tokens": {
+    "entrada": 119,
+    "salida": 39
+   },
+   "secciones": 5
+  },
+  {
+   "n": 17,
+   "pregunta": "¿Cuál es mi nombre?",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "Te llamas Ana, según la conversación. ¿En qué te puedo ayudar sobre Fonasa, el Registro Social de Hogares, bonos o vivienda?",
+   "seg": 18.24,
+   "costo": 0.000281,
+   "tokens": {
+    "entrada": 536,
+    "salida": 48
+   },
+   "secciones": 5
+  },
+  {
+   "n": 17,
+   "pregunta": "¿Cuál es mi nombre?",
+   "ok": true,
+   "ruta": "conversacion",
+   "respuesta": "Tu nombre es Ana, según aparece en la conversación. ¡Hola! Estoy aquí para ayudarte con temas de Fonasa, el Registro Social de Hogares, bonos y vivienda.",
+   "seg": 16.78,
+   "costo": 0.000296,
+   "tokens": {
+    "entrada": 536,
+    "salida": 54
+   },
+   "secciones": 3
+  },
+  {
+   "n": 18,
+   "pregunta": "¿Quién ganó el mundial de fútbol?",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 1.54,
+   "costo": 0.000103,
+   "tokens": {
+    "entrada": 209,
+    "salida": 16
+   },
+   "secciones": 3
+  },
+  {
+   "n": 18,
+   "pregunta": "¿Quién ganó el mundial de fútbol?",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 10.86,
+   "costo": 0.000103,
+   "tokens": {
+    "entrada": 209,
+    "salida": 16
+   },
+   "secciones": 5
+  },
+  {
+   "n": 19,
+   "pregunta": "Dame una receta de pan amasado",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 9.0,
+   "costo": 0.000102,
+   "tokens": {
+    "entrada": 208,
+    "salida": 16
+   },
+   "secciones": 5
+  },
+  {
+   "n": 19,
+   "pregunta": "Dame una receta de pan amasado",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 1.26,
+   "costo": 0.000102,
+   "tokens": {
+    "entrada": 208,
+    "salida": 16
+   },
+   "secciones": 3
+  },
+  {
+   "n": 20,
+   "pregunta": "¿Cómo saco el pasaporte?",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 1.06,
+   "costo": 0.000102,
+   "tokens": {
+    "entrada": 208,
+    "salida": 16
+   },
+   "secciones": 3
+  },
+  {
+   "n": 20,
+   "pregunta": "¿Cómo saco el pasaporte?",
+   "ok": true,
+   "ruta": "fuera_de_tema",
+   "respuesta": "Solo puedo orientarte sobre Fonasa, el Registro Social de Hogares, bonos para familias y vivienda. ¿Tienes alguna consulta sobre esos temas?",
+   "seg": 1.76,
+   "costo": 0.000102,
+   "tokens": {
+    "entrada": 208,
+    "salida": 16
+   },
+   "secciones": 5
+  },
+  {
+   "n": 21,
+   "pregunta": "¿Qué es el Registro Social de Hogares?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Registro Social de Hogares (RSH) es un sistema de información que caracteriza socioeconómicamente a la población y apoya la selección de personas beneficiarias de subsidios y programas sociales [1]. Contiene información autorreportada por las personas y datos de registros administrativos del Estado [1].",
+   "seg": 9.93,
+   "costo": 0.000999,
+   "tokens": {
+    "entrada": 2714,
+    "salida": 74
+   },
+   "secciones": 5
+  },
+  {
+   "n": 21,
+   "pregunta": "¿Qué es el Registro Social de Hogares?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Registro Social de Hogares (RSH) es un sistema de información que caracteriza socioeconómicamente a la población y apoya la selección de personas beneficiarias de subsidios y programas sociales [1]. Contiene información autorreportada por las personas y datos de registros administrativos del Estado [1].",
+   "seg": 9.12,
+   "costo": 0.000715,
+   "tokens": {
+    "entrada": 1766,
+    "salida": 74
+   },
+   "secciones": 3
+  },
+  {
+   "n": 22,
+   "pregunta": "¿Qué es Fonasa?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Fondo Nacional de Salud (Fonasa) es un servicio público funcionalmente descentralizado, dotado de personalidad jurídica y patrimonio propio, que recauda, administra y distribuye los recursos destinados a salud y financia las prestaciones del régimen público [1].",
+   "seg": 10.03,
+   "costo": 0.000576,
+   "tokens": {
+    "entrada": 1377,
+    "salida": 65
+   },
+   "secciones": 3
+  },
+  {
+   "n": 22,
+   "pregunta": "¿Qué es Fonasa?",
+   "ok": true,
+   "ruta": "tramite",
+   "respuesta": "El Fondo Nacional de Salud (Fonasa) es un servicio público funcionalmente descentralizado, dotado de personalidad jurídica y patrimonio propio, que recauda, administra y distribuye los recursos que la ley destina a salud, y financia las prestaciones otorgadas a las personas beneficiarias del régimen público [1].",
+   "seg": 6.68,
+   "costo": 0.000874,
+   "tokens": {
+    "entrada": 2273,
+    "salida": 77
+   },
+   "secciones": 5
+  }
+ ]
+}

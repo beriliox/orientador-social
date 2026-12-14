@@ -91,3 +91,31 @@ Lo que se vio en el último ensayo está en [demo_respaldo.md](demo_respaldo.md)
 | ¿Qué pasa con mis datos? | RUT y correo se ocultan. El historial solo se guarda con consentimiento y se puede borrar |
 | ¿Se puede publicar en internet? | Todavía no: faltan cuentas de usuario y un límite de consultas |
 | ¿Qué pasa si no sé la respuesta del jurado? | Digo "no lo medí" o "no lo probé" |
+
+## Referencias
+
+Dónde se demuestra cada dato que digo. Las rutas son de este repositorio.
+
+### Fuente externa
+
+[1] Ministerio de Desarrollo Social y Familia. *Informe anual Red Integral de Protección Social (RPS), enero a diciembre 2025*. Tabla 4, «Top 10 fichas más consultadas por usuarios autenticados y asesorías ciudadanas, año 2025», página 10 del PDF. https://www.midesof.gob.cl/wp-content/uploads/2026/04/Informe-anual-RPS-2025.pdf (revisado el 14-12-2026).
+
+### Datos del guion
+
+| Parte | Lo que digo | Referencia | Cómo mostrarlo |
+|---|---|---|---|
+| Problema | 186 mil consultas en 2025 por el Subsidio Familiar y la Pensión Garantizada Universal | [1]: 106.327 + 79.763 = 186.090. Cuenta usuarios autenticados y asesorías ciudadanas | Abrir la Tabla 4 |
+| Problema | Responde en menos de un minuto | [limitaciones.md](limitaciones.md), LIM-01: entre 2 y 33 segundos | Los tiempos de `logs/consultas.jsonl` |
+| Problema | No pide RUT; orienta, no hace trámites | [README.md](../README.md) y la página «Acerca» | Abrir «Acerca» |
+| Arquitectura | Tres contenedores; la interfaz no llega a la base de datos | [compose.yml](../compose.yml): `frontend` está solo en la red `frontal` y `db` solo en `datos` | `docker compose ps` |
+| Arquitectura | Sin librerías de estilos | [frontend/web/package.json](../frontend/web/package.json) | Abrir las dependencias |
+| Arquitectura | Las cuentas las hace Python y las cifras se comprueban | [src/servicios.py](../src/servicios.py) y [src/fundamentacion.py](../src/fundamentacion.py) | `tests/test_servicios.py` y `tests/test_fundamentacion.py` |
+| Arquitectura | Tres secciones cuestan cerca de 21 % menos que cinco, con los mismos aciertos | [decisiones.md](decisiones.md), decisión 7: de 0,022 a 0,017 USD en 22 preguntas, 21 aciertos en ambos casos | [mediciones.json](mediciones.json), bloque `resumen` |
+| Arquitectura | Cada consulta cuesta menos de 0,002 dólares | [decisiones.md](decisiones.md), decisión 5. Es un costo estimado con las tarifas de `.env.example` | `costo_estimado_usd` en el registro |
+| Riesgos | Diez riesgos, tres altos | [matriz_riesgos.md](matriz_riesgos.md) | Abrir la matriz |
+| Riesgos | Entre 2 y 33 segundos; la meta era menos de 5 | [limitaciones.md](limitaciones.md), LIM-01, y [mediciones.json](mediciones.json) | Abrir la tabla |
+| Riesgos | Hay un límite de consultas por minuto | [limitaciones.md](limitaciones.md), LIM-02 | Abrir la tabla |
+| Riesgos | Un nombre o una dirección quedan en el registro | [limitaciones.md](limitaciones.md), LIM-05 | Abrir la tabla |
+| Riesgos | El filtro no detecta «olvídate de lo que te dijeron» | [limitaciones.md](limitaciones.md), LIM-03 | Abrir la tabla |
+| Riesgos | 96 pruebas automáticas pasan | [matriz_pruebas.md](matriz_pruebas.md) y [gate3.md](gate3.md) | `venv/bin/python -m pytest -q` |
+| Riesgos | 21 de 22 preguntas bien; falla el cobro de Fonasa | [mediciones.json](mediciones.json), [matriz_pruebas.md](matriz_pruebas.md) (MP-02) y [limitaciones.md](limitaciones.md) (LIM-06) | Preguntarlo en vivo (paso 6 de la demo) |
