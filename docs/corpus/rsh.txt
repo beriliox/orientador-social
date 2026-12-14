@@ -273,3 +273,15 @@ DOCUMENTOS: Cédula de identidad chilena para extranjeros vencida, comprobante d
 CANAL: Presencial en municipalidades y oficinas de ChileAtiende.
 EXCLUSIONES: No indicado en la fuente.
 NOTA DE REVISIÓN: Ninguna.
+
+## 13. Qué es el Registro Social de Hogares
+FUENTE: https://www.ventanillaunicasocial.gob.cl/registro-social-hogares (consultada el 2026-12-14)
+ORGANISMO: Ministerio de Desarrollo Social y Familia
+VIGENCIA: 2026
+ESTADO: Vigente
+QUÉ ES: El Registro Social de Hogares (RSH) es un sistema de información que caracteriza socioeconómicamente a la población y apoya la selección de personas beneficiarias de subsidios y programas sociales.
+QUÉ INFORMACIÓN CONTIENE:
+- Información autorreportada por las personas.
+- Datos de registros administrativos del Estado.
+QUÉ ES UN HOGAR: Un grupo de personas que residen en una misma vivienda y hacen vida en común compartiendo un presupuesto de alimentación.
+NOTA DE REVISIÓN: Ninguna.

@@ -276,3 +276,14 @@ DOCUMENTOS: Orden médica con la indicación del elemento ortopédico; boleta o 
 CANAL: Presencial en sucursales de Fonasa.
 EXCLUSIONES: Elementos no prescritos por médico o adquiridos sin documento tributario que lo respalde.
 NOTA DE REVISIÓN: Ninguna.
+
+## 14. Qué es Fonasa
+FUENTE: DFL 1 de 2005 del Ministerio de Salud, artículos 49 y 50 (https://www.bcn.cl/leychile/navegar?idNorma=249177, consultada el 2026-12-14)
+ORGANISMO: Fondo Nacional de Salud, bajo la supervigilancia del Ministerio de Salud
+VIGENCIA: 2026
+ESTADO: Vigente
+QUÉ ES: El Fondo Nacional de Salud (Fonasa) es un servicio público funcionalmente descentralizado, dotado de personalidad jurídica y patrimonio propio.
+QUÉ HACE:
+- Recauda, administra y distribuye los recursos que la ley destina a salud.
+- Financia, en todo o en parte, las prestaciones que se otorgan a las personas beneficiarias del régimen público de salud, en cualquiera de sus modalidades.
+NOTA DE REVISIÓN: Ninguna.
