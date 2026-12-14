@@ -1,5 +1,5 @@
 """El JSON que recibe y devuelve la API."""
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 
 class Consulta(BaseModel):
@@ -26,6 +26,32 @@ class Respuesta(BaseModel):
                              "Se omite si se bloqueó antes de clasificarla.")
     herramientas: list[Calculo] | None = Field(default=None, description="Se omite si no hubo cálculo.")
     trace_id: str = Field(description="Identificador para seguir la consulta en el registro.")
+    guardada: bool | None = Field(default=None, description="Solo si se envió un código de historial: si quedó guardada.")
+
+
+class NuevoHistorial(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    alias: str = Field(min_length=1, max_length=50, description="Nombre inventado. Sin RUT ni correo.", examples=["Luna"])
+    consentimiento: StrictBool = Field(description="true: acepta que se guarden sus preguntas y respuestas.")
+
+
+class HistorialCreado(BaseModel):
+    alias: str
+    codigo: str = Field(description="Llave del historial. Se muestra solo esta vez.")
+
+
+class ConsultaGuardada(BaseModel):
+    pregunta: str = Field(description="Pregunta, con RUT y correo ocultos.")
+    respuesta: str
+    fuentes: list[str]
+    trace_id: str | None = None
+    creada_en: str = Field(description="Fecha y hora en formato ISO 8601.")
+
+
+class HistorialVisto(BaseModel):
+    alias: str
+    consultas: list[ConsultaGuardada] = Field(description="Consultas guardadas, en orden.")
 
 
 class Fuente(BaseModel):

@@ -3,6 +3,7 @@ import logging
 
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from src.config import ConfiguracionError
@@ -45,6 +46,11 @@ async def sin_preparar(request, exc):  # falta indexar el corpus o la clave
     return error(503, codigo, str(exc))
 
 
+async def base_no_disponible(request, exc):
+    logger.error("base de datos en %s: %s", request.url.path, type(exc).__name__)
+    return error(503, "base_no_disponible", "El historial no esta disponible en este momento.")
+
+
 async def error_interno(request, exc):
     logger.error("error interno en %s: %s", request.url.path, type(exc).__name__)  # solo el tipo, sin datos
     return error(500, "error_interno", "Ocurrio un error inesperado.")
@@ -56,4 +62,5 @@ def registrar(app):
     app.add_exception_handler(ModeloNoDisponible, modelo_no_disponible)
     app.add_exception_handler(VectorStoreVacio, sin_preparar)
     app.add_exception_handler(ConfiguracionError, sin_preparar)
+    app.add_exception_handler(SQLAlchemyError, base_no_disponible)
     app.add_exception_handler(Exception, error_interno)
