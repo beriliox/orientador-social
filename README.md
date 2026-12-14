@@ -34,6 +34,7 @@ docker compose up -d --build --wait
 | http://localhost:8080 | La aplicación |
 | http://localhost:8000/docs | Documentación de la API |
 | http://localhost:8000/salud | Estado del servicio |
+| `localhost:5434` | PostgreSQL, para un cliente como DBeaver (base, usuario y contraseña de `.env`) |
 
 Al arrancar, la API prepara la base de datos e indexa los documentos. Para apagar todo: `docker compose stop`.
 

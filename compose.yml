@@ -62,7 +62,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-    networks: [datos]              # sin puerto publicado: solo la API llega a la base
+    ports:
+      - "127.0.0.1:5434:5432"      # solo desde este equipo, para mirar los datos con DBeaver u otro cliente
+    networks: [datos]              # dentro de Docker solo la API llega a la base
 
 networks:
   frontal:
