@@ -119,3 +119,15 @@ test('tiene tres páginas y al volver conserva la respuesta', async () => {
   await irA('Consultar')
   expect(screen.getByText('Respuesta que se conserva')).toBeVisible()
 })
+
+test('las preguntas quedan como conversación y se puede empezar otra', async () => {
+  servicio({ 'POST /consultas': [200, { respuesta: 'Una respuesta', fuentes: [] }] })
+  render(<App />)
+  await preguntar('primera pregunta')
+  await preguntar('segunda pregunta')
+  expect(screen.getByText('primera pregunta')).toBeInTheDocument()
+  expect(await screen.findAllByText('Una respuesta')).toHaveLength(2)
+  expect(screen.getByLabelText('Tu pregunta')).toHaveValue('')
+  await userEvent.click(screen.getByRole('button', { name: 'Nueva conversación' }))
+  expect(screen.queryByText('primera pregunta')).not.toBeInTheDocument()
+})
