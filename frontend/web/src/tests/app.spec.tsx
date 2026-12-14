@@ -144,3 +144,12 @@ test('el panel de la fuente se cierra con Escape', async () => {
   await userEvent.keyboard('{Escape}')
   expect(screen.queryByText('Texto de la sección de tramos')).not.toBeInTheDocument()
 })
+
+test('una pregunta sugerida del tema elegido se envía sin escribirla', async () => {
+  const pedidos = servicio({ 'POST /consultas': [200, { respuesta: 'Sobre vivienda', fuentes: [] }] })
+  render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: 'Vivienda' }))
+  await userEvent.click(screen.getByRole('button', { name: '¿Cómo postulo al subsidio habitacional?' }))
+  expect(await screen.findByText('Sobre vivienda')).toBeInTheDocument()
+  expect(pedidos.mock.lastCall![1].body).toBe(JSON.stringify({ pregunta: '¿Cómo postulo al subsidio habitacional?' }))
+})

@@ -1,6 +1,7 @@
 import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { llamar, type Respuesta, type Resultado } from '../api'
 import { PanelFuente, SECCION } from './PanelFuente'
+import { Sugerencias } from './Sugerencias'
 
 interface Turno {
   pregunta: string
@@ -52,6 +53,7 @@ export function Consulta({ codigo }: { codigo: string | null }) {
           <div className="bienvenida">
             <p><strong>Hola. ¿En qué te puedo orientar?</strong></p>
             <p>Pregunta sobre Fonasa, el Registro Social de Hogares, bonos o vivienda. Cada dato lleva su fuente.</p>
+            <Sugerencias alElegir={enviar} />
           </div>
         )}
         {turnos.map((t, i) => (
