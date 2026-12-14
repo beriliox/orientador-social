@@ -23,7 +23,7 @@ TIMEOUT_MODELO = float(os.getenv("TIMEOUT_MODELO", "12"))  # segundos por intent
 INTENTOS_MODELO = int(os.getenv("INTENTOS_MODELO", "2"))  # 1 = sin reintentos
 
 # Recuperación
-K_POR_DEFECTO = int(os.getenv("K_POR_DEFECTO", "5"))  # secciones por consulta
+K_POR_DEFECTO = int(os.getenv("K_POR_DEFECTO", "3"))  # secciones por consulta
 UMBRAL_DISTANCIA = float(os.getenv("UMBRAL_DISTANCIA", "0.65"))  # menor = más parecido
 
 # Tarifas en USD por millón de tokens
