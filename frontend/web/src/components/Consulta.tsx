@@ -1,6 +1,6 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { llamar, type Respuesta, type Resultado } from '../api'
-import { Fuente } from './Fuente'
+import { PanelFuente, SECCION } from './PanelFuente'
 
 interface Turno {
   pregunta: string
@@ -11,6 +11,8 @@ interface Turno {
 export function Consulta({ codigo }: { codigo: string | null }) {
   const [pregunta, setPregunta] = useState('')
   const [turnos, setTurnos] = useState<Turno[]>([])
+  const [fuente, setFuente] = useState<string | null>(null)
+  const cerrarFuente = useCallback(() => setFuente(null), [])
   const final = useRef<HTMLDivElement>(null)
   const consultando = turnos.some((t) => !t.resultado)
 
@@ -36,11 +38,12 @@ export function Consulta({ codigo }: { codigo: string | null }) {
   }
 
   return (
+    <div className={fuente ? 'consulta con-fuente' : 'consulta'}>
     <section className="chat" aria-labelledby="titulo-consulta">
       <header className="chat-cabecera">
         <h2 id="titulo-consulta">Consulta</h2>
         {turnos.length > 0 && (
-          <button type="button" className="secundario" onClick={() => setTurnos([])}>Nueva conversación</button>
+          <button type="button" className="secundario" onClick={() => { setTurnos([]); setFuente(null) }}>Nueva conversación</button>
         )}
       </header>
 
@@ -55,7 +58,7 @@ export function Consulta({ codigo }: { codigo: string | null }) {
           <div key={i} className="turno">
             <p className="burbuja propia"><span className="oculto">Tú preguntaste: </span>{t.pregunta}</p>
             <div className="burbuja">
-              {t.resultado ? <Contestacion turno={t} /> : <p className="escribiendo">Consultando...</p>}
+              {t.resultado ? <Contestacion turno={t} fuente={fuente} alAbrir={setFuente} /> : <p className="escribiendo">Consultando...</p>}
             </div>
           </div>
         ))}
@@ -74,10 +77,18 @@ export function Consulta({ codigo }: { codigo: string | null }) {
           : 'Sin historial, cada pregunta se responde por separado.'}</small>
       </form>
     </section>
+      {fuente && <PanelFuente fuente={fuente} alCerrar={cerrarFuente} />}
+    </div>
   )
 }
 
-function Contestacion({ turno }: { turno: Turno }) {
+interface PropsContestacion {
+  turno: Turno
+  fuente: string | null
+  alAbrir: (fuente: string | null) => void
+}
+
+function Contestacion({ turno, fuente, alAbrir }: PropsContestacion) {
   const r = turno.resultado!
   if (!r.ok) {
     return (
@@ -103,7 +114,15 @@ function Contestacion({ turno }: { turno: Turno }) {
       {fuentes.length > 0 && (
         <>
           <h3>Fuentes</h3>
-          <ul className="fuentes">{fuentes.map((f) => <Fuente key={f} texto={f} />)}</ul>
+          <ul className="fuentes">
+            {fuentes.map((f) => (
+              <li key={f}>
+                {SECCION.test(f)
+                  ? <button type="button" className="enlace" aria-pressed={fuente === f} onClick={() => alAbrir(fuente === f ? null : f)}>{f}</button>
+                  : f}
+              </li>
+            ))}
+          </ul>
         </>
       )}
       {turno.conCodigo && <small>{guardada ? 'Guardada en tu historial.' : 'No se pudo guardar en tu historial.'}</small>}

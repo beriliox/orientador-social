@@ -131,3 +131,16 @@ test('las preguntas quedan como conversación y se puede empezar otra', async ()
   await userEvent.click(screen.getByRole('button', { name: 'Nueva conversación' }))
   expect(screen.queryByText('primera pregunta')).not.toBeInTheDocument()
 })
+
+test('el panel de la fuente se cierra con Escape', async () => {
+  servicio({
+    'POST /consultas': [200, { respuesta: 'Ver [1].', fuentes: [FUENTE] }],
+    'GET /fuentes/fonasa.txt/1': [200, { texto: 'Texto de la sección de tramos' }],
+  })
+  render(<App />)
+  await preguntar('¿tramo B?')
+  await userEvent.click(await screen.findByRole('button', { name: FUENTE }))
+  expect(await screen.findByText('Texto de la sección de tramos')).toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
+  expect(screen.queryByText('Texto de la sección de tramos')).not.toBeInTheDocument()
+})
