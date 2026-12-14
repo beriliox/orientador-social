@@ -2,6 +2,8 @@
 
 Duración: 8 minutos, más preguntas. Los textos están escritos para decirse a unas 130 palabras por minuto.
 
+Para estudiar antes de las preguntas: [cómo funciona la aplicación, de punta a punta](flujo.md), con el costo y el riesgo de cada decisión.
+
 ## Guion
 
 ### 1. Problema (1 minuto)
