@@ -1,0 +1,17 @@
+# LangChain, Gemini y Chroma
+langchain-core==1.9.3
+langchain-google-genai==4.6.0
+langchain-chroma==1.2.0
+chromadb==1.5.9
+
+# API
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+
+# Utilidades
+python-dotenv==1.2.4
+
+# Pruebas
+pytest==9.2.0
+httpx2==2.18.1
