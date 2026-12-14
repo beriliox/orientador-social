@@ -10,7 +10,7 @@ from src import config
 @lru_cache(maxsize=1)
 def obtener_modelo_chat():
     config.verificar_api_key()
-    return ChatGoogleGenerativeAI(model=config.MODELO_CHAT, temperature=0,
+    return ChatGoogleGenerativeAI(model=config.MODELO_CHAT,
                                   timeout=config.TIMEOUT_MODELO, max_retries=config.INTENTOS_MODELO)
 
 
