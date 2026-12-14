@@ -43,6 +43,13 @@ def leer_corpus(carpeta=config.CARPETA_CORPUS):
     return [d for ruta in sorted(Path(carpeta).glob("*.txt")) for d in leer_txt(ruta)]
 
 
+def buscar_fuente(archivo, numero, corpus=config.CARPETA_CORPUS):
+    """La sección que cita una respuesta, o None. No usa el modelo ni el índice."""
+    ruta = Path(corpus) / Path(archivo).name  # solo archivos de la carpeta del corpus
+    prefijo = f"{ruta.name}, sección {numero}. "
+    return next((d for d in (leer_txt(ruta) if ruta.is_file() else []) if d.metadata["fuente"].startswith(prefijo)), None)
+
+
 def abrir_indice(carpeta=config.CARPETA_VECTORSTORE, embeddings=None):
     return Chroma(persist_directory=str(carpeta), collection_name=COLECCION,
                   embedding_function=embeddings or obtener_embeddings())

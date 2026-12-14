@@ -23,8 +23,14 @@ class Modelo(Runnable):
 
     def invoke(self, entrada, config=None, **kwargs):
         self.llamadas.append(entrada.to_messages() if hasattr(entrada, "to_messages") else entrada)
-        return AIMessage(content=self.respuestas.pop(0),
-                         usage_metadata={"input_tokens": 100, "output_tokens": 10, "total_tokens": 110})
+        respuesta = self.respuestas.pop(0)
+        uso = {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110}
+        if isinstance(respuesta, dict):  # pide una herramienta
+            return AIMessage(content="", usage_metadata=uso, tool_calls=[{**respuesta, "id": str(len(self.llamadas))}])
+        return AIMessage(content=respuesta, usage_metadata=uso)
+
+    def bind_tools(self, herramientas, **kwargs):
+        return self
 
     def with_structured_output(self, esquema, include_raw=False):
         def clasificar(entrada):

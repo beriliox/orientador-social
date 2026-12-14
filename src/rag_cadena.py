@@ -151,9 +151,16 @@ def ruta_rag(e, documentos=None):  # trámite y reclamo: el mismo RAG, el reclam
     return cerrar(salida.text.strip() or prompts.SIN_RESPUESTA, documentos, apoyo=[e["pregunta"]])
 
 
+def ruta_calculo(e):
+    from src import agente  # aquí y no arriba: agente.py usa las funciones de este módulo
+
+    return agente.ruta_calculo(e)
+
+
 RUTAS = RunnableBranch(
     (lambda e: e["categoria"] == "fuera_de_tema", RunnableLambda(ruta_fuera_de_tema)),
     (lambda e: e["categoria"] == "conversacion", RunnableLambda(ruta_conversacion)),
+    (lambda e: e["categoria"] == "calculo", RunnableLambda(ruta_calculo)),
     RunnableLambda(ruta_rag),
 )
 
@@ -205,7 +212,8 @@ def responder(pregunta, indice=None, modelo=None, turnos=None, k=config.K_POR_DE
         resultado.trace_id, resultado.metricas = trace_id, e["medicion"].resumen()
         guardar_jsonl({"fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"), "trace_id": trace_id,
                        "pregunta": original, "ruta": resultado.ruta, "estado": resultado.estado,
-                       "fuentes": [f for _, f in resultado.fuentes], **resultado.metricas,
+                       "fuentes": [f for _, f in resultado.fuentes],
+                       "herramientas": [c["herramienta"] for c in resultado.calculos], **resultado.metricas,
                        "version_prompts": prompts.VERSION_PROMPTS})
     return resultado
 
