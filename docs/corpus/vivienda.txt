@@ -310,3 +310,23 @@ DOCUMENTOS: Ficha de postulación, copia de cédula de identidad, informe social
 CANAL: En línea a través del sitio web de Noche Digna / Ministerio de Desarrollo Social y Familia (exclusivo para entidades derivadoras).
 EXCLUSIONES: Postulación directa e individual por la persona interesada (debe ser tramitada únicamente por entidad derivadora).
 NOTA DE REVISIÓN: Ninguna.\n
+## 16. Qué subsidios habitacionales existen
+FUENTE: Resumen de las secciones 1 a 9 de este documento
+ORGANISMO: Ministerio de Vivienda y Urbanismo
+VIGENCIA: 2026
+ESTADO: Cada subsidio tiene sus propias fechas de postulación
+QUÉ ES: Lista de los subsidios habitacionales para comprar, construir o arrendar una vivienda y cómo saber a cuál postular.
+PARA COMPRAR:
+- DS1, para familias con capacidad de ahorro: viviendas de hasta 1.100 UF (tramo 1), 1.600 UF (tramo 2), 2.200 UF (tramo 3) y 4.000 UF (nuevo tramo). Postulación cerrada el 27 de noviembre de 2026.
+- DS49, para familias en situación de vulnerabilidad social, sin crédito hipotecario: viviendas de hasta 950 UF.
+- Leasing habitacional: arrendamiento con promesa de compraventa, con postulación durante todo el año en oficinas del Serviu.
+PARA CONSTRUIR:
+- DS49, para construir una vivienda sin crédito hipotecario.
+PARA ARRENDAR:
+- Subsidio de arriendo. Postulación cerrada el 07 de agosto de 2026.
+- Llamado especial de arriendo para personas mayores de 60 años o con discapacidad. Postulación cerrada el 08 de octubre de 2026.
+CÓMO SE POSTULA:
+1. Elegir primero si se quiere comprar, construir o arrendar; cada subsidio tiene sus propios requisitos.
+2. DS1: en línea (solo compra de vivienda) o presencial. DS49: presencial en el Minvu. Arriendo: en línea en el sitio web del Minvu. Leasing: presencial en oficinas del Serviu.
+3. Revisar las fechas de postulación antes de ir.
+NOTA DE REVISIÓN: Los montos máximos en UF cambian en algunas zonas extremas; revisar la sección de cada subsidio.
