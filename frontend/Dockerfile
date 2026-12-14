@@ -1,0 +1,31 @@
+# 1. Compilar la página de React
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ .
+RUN npm run build
+
+# 2. Servirla junto con el reenvío a la API
+FROM python:3.14-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY main.py .
+COPY --from=web /web/dist web/dist
+
+RUN useradd --create-home --uid 10001 app
+USER app
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=5s --timeout=3s --retries=3 \
+  CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/salud')"
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]

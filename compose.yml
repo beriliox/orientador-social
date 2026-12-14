@@ -20,6 +20,34 @@ services:
         condition: service_healthy
     networks: [frontal, datos]
 
+  frontend:
+    build: ./frontend
+    image: orientador-social/frontend:1.0
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000             # entre contenedores se usa el nombre del servicio
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontal]                    # sin acceso a la base de datos
+
+  frontend-dev:                            # solo desarrollo: Vite con recarga automática en :5173
+    profiles: [dev]                        # no arranca con "docker compose up"
+    image: node:22-alpine
+    working_dir: /web
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    volumes:
+      - ./frontend/web:/web
+      - node_modules_dev:/web/node_modules   # las dependencias quedan en Docker, no en tu equipo
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      frontend:
+        condition: service_healthy
+    networks: [frontal]
+
   db:
     image: postgres:16
     restart: unless-stopped
@@ -44,3 +72,4 @@ volumes:
   indice:
   registros:
   postgres_data:
+  node_modules_dev:
