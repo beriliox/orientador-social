@@ -13,7 +13,7 @@ a { color: var(--petroleo); }
 :focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
 
 .marco { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
-.lateral { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.25rem; background: var(--petroleo); color: #fff; }
+.lateral { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.25rem; background: var(--petroleo); color: #fff; }
 .lateral h1 { margin: 0; font-size: 1.35rem; color: #fff; }
 .lema { margin: 0; font-size: .9rem; opacity: .85; }
 nav { display: flex; flex-direction: column; gap: .25rem; }
@@ -66,7 +66,7 @@ button.secundario:hover { background: var(--suave); }
 
 @media (max-width: 760px) {
   .marco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .lateral { padding: 1rem; gap: .5rem; }
+  .lateral { position: static; height: auto; padding: 1rem; gap: .5rem; }
   nav { flex-direction: row; flex-wrap: wrap; }
   .nota { margin: 0; }
   main { padding: 1rem; }
