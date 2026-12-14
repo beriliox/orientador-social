@@ -141,6 +141,8 @@ Con 22 preguntas, el 14 de diciembre de 2026:
 - **Costo:** menos de 0,002 USD por consulta.
 - **Tiempo:** entre 2 y 33 segundos; casi todo es espera a Gemini.
 
+Qué comprueba cada prueba: [docs/matriz_pruebas.md](docs/matriz_pruebas.md). Riesgos y lo que se hizo con ellos: [docs/matriz_riesgos.md](docs/matriz_riesgos.md).
+
 ## Limitaciones conocidas
 
 - La información es la de los documentos cargados: fechas y montos pueden haber cambiado.
