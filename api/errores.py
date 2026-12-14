@@ -36,6 +36,8 @@ async def modelo_no_disponible(request, exc):
     logger.error("modelo no disponible en %s: %s", request.url.path, exc.motivo)
     if exc.motivo == "sin_respuesta":
         return error(504, "modelo_sin_respuesta", "El modelo no respondio a tiempo. Intenta de nuevo.")
+    if exc.motivo == "rechazado":  # reintentar no sirve: hay que corregir la configuración
+        return error(503, "modelo_no_disponible", "No se puede usar el modelo. Revisa la clave y el nombre del modelo.")
     return error(503, "modelo_saturado", "El modelo esta saturado. Intenta de nuevo en unos segundos.",
                  headers={"Retry-After": "30"})
 

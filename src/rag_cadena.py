@@ -38,7 +38,7 @@ class Clasificacion(BaseModel):
 
 
 class ModeloNoDisponible(Exception):
-    """Gemini no respondió tras los reintentos. motivo: saturado (429 o 5xx) o sin_respuesta (timeout)."""
+    """Gemini no respondió. motivo: saturado (429 o 5xx), sin_respuesta (timeout) o rechazado (clave o modelo)."""
 
     def __init__(self, motivo):
         super().__init__(motivo)
@@ -61,6 +61,8 @@ def motivo_fallo(error):
     while error is not None:
         if isinstance(error, errors.APIError) and error.code in (429, 500, 502, 503, 504):
             return "saturado"
+        if isinstance(error, errors.APIError) and error.code in (400, 401, 403, 404):
+            return "rechazado"
         if isinstance(error, (TimeoutError, httpx.TimeoutException)):
             return "sin_respuesta"
         error = error.__cause__ or error.__context__

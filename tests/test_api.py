@@ -66,6 +66,7 @@ def test_404_y_405_usan_el_mismo_formato(cliente):
 @pytest.mark.parametrize("error, estado, codigo", [
     (APIError(429, {"error": {"message": "cuota"}}), 503, "modelo_saturado"),
     (TimeoutError(), 504, "modelo_sin_respuesta"),
+    (APIError(400, {"error": {"message": "secreto: clave invalida"}}), 503, "modelo_no_disponible"),
     (VectorStoreVacio("falta indexar"), 503, "indice_no_disponible"),
     (RuntimeError("secreto interno"), 500, "error_interno"),
 ])
