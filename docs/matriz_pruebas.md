@@ -61,4 +61,4 @@ Ejecutada el 14 de diciembre de 2026.
 | `test_agente.py` | 5 | Elección de herramientas y límite de pasos |
 | `test_gate3.py` | 3 | El ensayo de la demo y el verificador |
 
-La interfaz tiene además 8 pruebas propias (`npm test` dentro de Docker).
+La interfaz tiene además 12 pruebas propias (`npm test` dentro de Docker).

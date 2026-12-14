@@ -6,7 +6,8 @@ Asistente que responde preguntas sobre **Fonasa, el Registro Social de Hogares, 
 
 ## Qué hace
 
-- Responde preguntas con citas numeradas; cada cita se puede abrir y leer.
+- Responde en forma de conversación, con citas numeradas; cada cita abre su texto en un panel al costado.
+- Sugiere preguntas por tema y permite agrandar la letra o usar alto contraste.
 - Calcula el tramo de Fonasa, el ingreso por integrante del hogar y el ingreso corregido del Registro Social de Hogares.
 - Orienta reclamos, indicando el canal de atención.
 - Guarda un historial opcional, identificado por un alias y un código, que se puede borrar.
