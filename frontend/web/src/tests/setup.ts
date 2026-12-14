@@ -5,4 +5,7 @@ import { afterEach } from 'vitest'
 afterEach(() => {
   cleanup()
   sessionStorage.clear()
+  localStorage.clear()
+  document.documentElement.removeAttribute('style')
+  delete document.documentElement.dataset.contraste
 })

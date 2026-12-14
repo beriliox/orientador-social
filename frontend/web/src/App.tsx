@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Accesibilidad } from './components/Accesibilidad'
 import { Acerca } from './components/Acerca'
 import { Consulta } from './components/Consulta'
 import { PanelHistorial } from './components/PanelHistorial'
@@ -39,6 +40,7 @@ export default function App() {
             <a key={clave} href={`#/${clave}`} aria-current={clave === pagina ? 'page' : undefined}>{nombre}</a>
           ))}
         </nav>
+        <Accesibilidad />
         <p className="nota">Orienta: no realiza trámites ni indica si tienes derecho a un beneficio.</p>
       </aside>
       <main>
