@@ -84,6 +84,8 @@ Si la búsqueda no encuentra nada suficientemente parecido, responde que no tien
 | 3 secciones por consulta | Encuentran la sección correcta en 43 de 43 preguntas y cuestan cerca de 21 % menos que con 5 |
 | Reglas antes que el modelo para clasificar saludos y cálculos | Evita una llamada en los casos evidentes |
 
+Detalle y alternativas descartadas: [docs/decisiones.md](docs/decisiones.md).
+
 ### Protección contra *prompt injection*
 
 1. Las instrucciones van en el mensaje de sistema, separadas de lo que escribe la persona.
@@ -145,6 +147,8 @@ Con 22 preguntas, el 14 de diciembre de 2026:
 - El tiempo de respuesta depende de Gemini, que además limita cuántas consultas se hacen por minuto.
 - El filtro de ataques no reconoce textos disfrazados, por ejemplo letra por letra (`i-g-n-o-r-a`).
 - La comprobación de cifras no revisa números escritos con palabras.
+
+La lista completa, con cómo se detectó cada una: [docs/limitaciones.md](docs/limitaciones.md).
 
 ## Video de demostración
 
