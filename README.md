@@ -38,6 +38,36 @@ docker compose up -d --build --wait
 
 Al arrancar, la API prepara la base de datos e indexa los documentos. Para apagar todo: `docker compose stop`.
 
+## Publicar en el servidor
+
+En el VPS la aplicación se publica en https://orientador-social.cecheverria.dev. El Apache del servidor recibe las visitas y las pasa al contenedor `frontend`, que solo escucha en `127.0.0.1:8095`. La API y PostgreSQL no se publican.
+
+Con el dominio apuntando al servidor y el `.env` completo:
+
+```bash
+docker compose -f compose.yml -f compose.production.yml up -d --build --wait
+```
+
+La primera vez, además, se instalan los sitios de Apache y el certificado. El sitio HTTPS va al final porque necesita que el certificado exista:
+
+```bash
+mkdir -p /opt/orientador-social-certbot/data/webroot/.well-known
+cp docker/apache/orientador-social-proxy*.conf /etc/apache2/sites-available/
+a2enmod proxy proxy_http headers rewrite ssl deflate
+a2ensite orientador-social-proxy
+apache2ctl configtest && systemctl restart apache2
+
+certbot certonly --webroot -w /opt/orientador-social-certbot/data/webroot \
+  -d orientador-social.cecheverria.dev --deploy-hook "systemctl reload apache2"
+
+a2ensite orientador-social-proxy-ssl
+apache2ctl configtest && systemctl reload apache2
+```
+
+Certbot renueva el certificado solo. Cada IP puede hacer 10 consultas por minuto; se cambia con `CONSULTAS_POR_MINUTO` en `.env`.
+
+En el servidor hay que usar siempre los dos archivos `-f`: con `docker compose up` a secas se levantaría otra copia, con los puertos de desarrollo.
+
 ## Arquitectura
 
 ```mermaid
