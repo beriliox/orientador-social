@@ -86,6 +86,7 @@ export function PanelHistorial({ codigo, alCambiar }: Props) {
             <label className="casilla">
               <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} />
               Acepto que se guarden mis preguntas y las respuestas en este historial. Puedo verlas y borrarlas cuando quiera.
+              Lo que borre puede seguir hasta 14 días en las copias de seguridad.
             </label>
             <button type="submit">Crear historial</button>
           </form>
