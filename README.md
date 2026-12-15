@@ -68,6 +68,15 @@ Certbot renueva el certificado solo. Cada IP puede hacer 10 consultas por minuto
 
 En el servidor hay que usar siempre los dos archivos `-f`: con `docker compose up` a secas se levantaría otra copia, con los puertos de desarrollo.
 
+## Respaldar y restaurar la base de datos
+
+```bash
+scripts/respaldo_bd.sh crear                # guarda un respaldo
+scripts/respaldo_bd.sh restaurar ARCHIVO    # reemplaza la base por la del respaldo
+```
+
+En el servidor se respalda además todos los días y cada respaldo se conserva 14 días. Guías: [docs/respaldos.md](docs/respaldos.md) y [docs/restauracion.md](docs/restauracion.md).
+
 ## Arquitectura
 
 ```mermaid
