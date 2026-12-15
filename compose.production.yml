@@ -1,0 +1,16 @@
+# Producción en el VPS: se suma a compose.yml y cambia solo lo que difiere.
+#   docker compose -f compose.yml -f compose.production.yml up -d --build --wait
+name: orientador-social-prod
+
+services:
+  api:
+    ports: !reset []               # solo se llega desde el frontend
+
+  frontend:
+    environment:
+      CONSULTAS_POR_MINUTO: ${CONSULTAS_POR_MINUTO:-10}   # por IP; 0 = sin límite
+    ports: !override
+      - "127.0.0.1:8095:8080"      # Apache hace de proxy; el 8080 del host lo usa otro sitio
+
+  db:
+    ports: !reset []               # solo se llega desde la API
