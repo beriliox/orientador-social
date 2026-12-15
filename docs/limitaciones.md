@@ -14,5 +14,5 @@ Medidas el 14 de diciembre de 2026.
 | LIM-08 | En vivienda, un documento dice que se postula "en línea" y a la vez que no estaba disponible en línea | Revisión de las respuestas | Corregir en la fuente |
 | LIM-09 | Una pregunta muy general puede no traer la sección que la responde | Pasó con Fonasa, el Registro Social de Hogares y los subsidios; se agregaron secciones para esos tres | Agregar resúmenes de los demás temas |
 | LIM-10 | No calcula el tramo del Registro Social de Hogares | La fórmula completa la aplica el Estado | Sin cambio: la app solo orienta |
-| LIM-11 | Sin cuentas de usuario ni límite de consultas; los puertos solo se abren en el propio equipo | Por diseño | Necesario antes de publicarla en internet |
+| LIM-11 | Sin cuentas de usuario; el límite de consultas es por IP (10 por minuto), así que no frena a quien use muchas direcciones | Por diseño | Cuentas de usuario y un tope de gasto diario |
 | LIM-12 | Se evaluó con 22 preguntas y una sola pasada por configuración | Alcance de la medición | Más preguntas, escritas por otras personas, y repetirlas |

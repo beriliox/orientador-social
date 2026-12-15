@@ -2,7 +2,7 @@
 
 Ejecutada el 14 de diciembre de 2026.
 
-- **Automáticas:** `venv/bin/python -m pytest -v` → 96 pruebas, todas pasan. Usan modelos simulados.
+- **Automáticas:** `venv/bin/python -m pytest -v` → 99 pruebas, todas pasan. Usan modelos simulados.
 - **Manuales:** contra la aplicación levantada con Docker y Gemini real.
 
 ## Cobertura del Gate 3
@@ -54,7 +54,7 @@ Ejecutada el 14 de diciembre de 2026.
 | `test_prompts.py` | 10 | Roles y delimitadores |
 | `test_api_historial.py` | 8 | Historial por la API |
 | `test_rag_cadena.py` | 8 | Rutas, citas, bloqueo y registro |
-| `test_frontend.py` | 7 | Reenvío de la interfaz a la API |
+| `test_frontend.py` | 10 | Reenvío de la interfaz a la API y límite de consultas por IP |
 | `test_fundamentacion.py` | 6 | Cifras respaldadas y fugas |
 | `test_historial.py` | 6 | Base de datos |
 | `test_rag_indexer.py` | 6 | Indexación y búsqueda |

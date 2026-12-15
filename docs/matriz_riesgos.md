@@ -15,7 +15,7 @@ Puntaje = probabilidad (1 a 5) × impacto (1 a 5). **Crítico** 15 o más, **alt
 | R-07 | La persona cree que la app confirma su derecho | 3×5 = 15 crítico | La instrucción lo prohíbe, indica dónde confirmar y la interfaz lo declara | 1×5 = **5 medio** | Depende de que el modelo obedezca |
 | R-08 | Otra persona ve un historial | 2×4 = 8 medio | Código aleatorio, consentimiento y borrado | 1×4 = **4 medio** | No hay cuentas de usuario (LIM-11) |
 | R-09 | Una clave se publica en Git | 2×5 = 10 alto | `.env` fuera de Git y de las imágenes; historial revisado | 1×5 = **5 medio** | Revisar antes de cada push |
-| R-10 | Gasto excesivo en el modelo | 3×3 = 9 alto | Pregunta de máximo 500 caracteres, agente de máximo 4 pasos, costo registrado | 2×2 = **4 medio** | Sin límite de consultas por persona (LIM-11) |
+| R-10 | Gasto excesivo en el modelo | 3×3 = 9 alto | Pregunta de máximo 500 caracteres, agente de máximo 4 pasos, costo registrado, 10 consultas por minuto por IP | 2×2 = **4 medio** | El límite es por IP, no por persona (LIM-11) |
 
 Las limitaciones (LIM) están en [limitaciones.md](limitaciones.md).
 
