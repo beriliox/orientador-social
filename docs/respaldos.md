@@ -48,7 +48,7 @@ archivo="$(scripts/respaldo_bd.sh crear)" && scripts/respaldo_bd.sh verificar "$
 
 ## Respaldo diario
 
-En el VPS, systemd respalda todos los días a las 03:30, hora de Chile. Para instalarlo:
+En el VPS, systemd respalda todos los días a las 03:30, hora de Chile, y lo sube a GitHub ([respaldos_github.md](respaldos_github.md)). Para instalarlo:
 
 ```bash
 cp scripts/systemd/orientador-social-respaldo.* /etc/systemd/system/
@@ -69,7 +69,7 @@ No hay avisos automáticos si un respaldo falla: conviene mirar el estado de vez
 
 ## Copia fuera del servidor
 
-Los respaldos están en el mismo servidor que la base: si se pierde el servidor, se pierden los dos. Descarga una copia cada cierto tiempo, desde tu equipo:
+Los respaldos están en el mismo servidor que la base: si se pierde el servidor, se pierden los dos. Por eso cada respaldo se sube también a un repositorio privado: [respaldos_github.md](respaldos_github.md). También puedes descargar uno desde tu equipo:
 
 ```bash
 scp root@SERVIDOR:/var/backups/orientador-social/orientador-AAAAMMDDTHHMMSSZ.dump .
@@ -77,8 +77,8 @@ scp root@SERVIDOR:/var/backups/orientador-social/orientador-AAAAMMDDTHHMMSSZ.dum
 
 ## Privacidad
 
-- Los respaldos contienen alias, preguntas y respuestas. Solo los puede leer el usuario que los crea y git los ignora. No están cifrados: cuida las copias que descargues.
-- Si una persona borra su historial, sus consultas siguen en los respaldos anteriores hasta que vencen (14 días). Las copias descargadas no vencen solas: bórralas a mano.
+- Los respaldos contienen alias, preguntas y respuestas. Solo los puede leer el usuario que los crea y git los ignora. No están cifrados: cuida las copias que descargues y mantén privado el repositorio.
+- Si una persona borra su historial, sus consultas siguen en los respaldos anteriores: 14 días en el servidor y **sin plazo en GitHub**. El texto de consentimiento lo dice; si cambias esto, cámbialo también ahí. Las copias descargadas no vencen solas.
 
 ## A mano, sin el script
 

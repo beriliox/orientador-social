@@ -75,7 +75,7 @@ scripts/respaldo_bd.sh crear                # guarda un respaldo
 scripts/respaldo_bd.sh restaurar ARCHIVO    # reemplaza la base por la del respaldo
 ```
 
-En el servidor se respalda además todos los días y cada respaldo se conserva 14 días. Guías: [docs/respaldos.md](docs/respaldos.md) y [docs/restauracion.md](docs/restauracion.md).
+En el servidor se respalda además todos los días y cada respaldo se conserva ahí 14 días. Además se sube a un repositorio privado, donde se conservan todos. Guías: [docs/respaldos.md](docs/respaldos.md), [docs/restauracion.md](docs/restauracion.md) y [docs/respaldos_github.md](docs/respaldos_github.md).
 
 ## Arquitectura
 
