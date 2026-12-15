@@ -4,21 +4,54 @@
 """
 import json
 import os
+import threading
+import time
 import urllib.error
 import urllib.request
+from collections import deque
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, Header
+from fastapi import FastAPI, Header, Request
 from fastapi import Path as EnRuta
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 API_URL = os.environ.get("API_URL", "http://api:8000")  # dentro de Compose es el nombre del servicio
+CONSULTAS_POR_MINUTO = int(os.environ.get("CONSULTAS_POR_MINUTO", "10"))  # por dirección IP; 0 = sin límite
 app = FastAPI(title="Orientador Social - interfaz")
 
 SIN_API = {"codigo": "api_no_disponible", "mensaje": "No se pudo contactar a la API."}
+DEMASIADAS = {"codigo": "demasiadas_consultas", "mensaje": "Hiciste muchas consultas seguidas. Espera un momento."}
 CodigoHistorial = Annotated[str | None, Header(alias="X-Codigo-Historial")]
+
+
+VENTANA = 60  # segundos
+recientes: dict[str, deque] = {}  # IP -> momentos de sus consultas; vive en memoria y se pierde al reiniciar
+candado = threading.Lock()
+
+
+def ip_cliente(peticion):
+    """Apache agrega la IP real al final de X-Forwarded-For; lo anterior lo puede inventar quien llama."""
+    reenviada = peticion.headers.get("X-Forwarded-For", "").split(",")[-1].strip()
+    return reenviada or (peticion.client.host if peticion.client else "")
+
+
+def segundos_de_espera(ip):
+    """Anota la consulta y devuelve 0, o cuántos segundos faltan si la IP ya llegó al límite."""
+    if CONSULTAS_POR_MINUTO <= 0:
+        return 0
+    ahora = time.monotonic()
+    with candado:
+        for otra in [i for i, momentos in recientes.items() if ahora - momentos[-1] >= VENTANA]:
+            del recientes[otra]  # así la memoria no crece con cada visitante
+        momentos = recientes.setdefault(ip, deque())
+        while momentos and ahora - momentos[0] >= VENTANA:
+            momentos.popleft()
+        if len(momentos) >= CONSULTAS_POR_MINUTO:
+            return int(VENTANA - (ahora - momentos[0])) + 1
+        momentos.append(ahora)
+        return 0
 
 
 def reenviar(metodo, ruta, cuerpo=None, codigo=None):
@@ -44,7 +77,10 @@ def salud():
 
 # La pregunta va en el cuerpo y no en la dirección: las direcciones quedan en los registros de acceso
 @app.post("/consultas")
-def consultar(datos: dict, x_codigo_historial: CodigoHistorial = None):
+def consultar(datos: dict, peticion: Request, x_codigo_historial: CodigoHistorial = None):
+    espera = segundos_de_espera(ip_cliente(peticion))
+    if espera:
+        return JSONResponse(DEMASIADAS, status_code=429, headers={"Retry-After": str(espera)})
     return reenviar("POST", "/consultas", datos, x_codigo_historial)
 
 

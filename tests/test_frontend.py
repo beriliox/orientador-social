@@ -16,6 +16,9 @@ WEB = Path(interfaz.__file__).parent / "web" / "src"
 class Respuesta(io.BytesIO):
     status = 200
 
+    def close(self):  # se lee varias veces en una misma prueba
+        pass
+
 
 @pytest.fixture
 def api(monkeypatch):
@@ -36,6 +39,7 @@ def api(monkeypatch):
 
 @pytest.fixture
 def cliente():
+    interfaz.recientes.clear()
     return TestClient(interfaz.app)
 
 
@@ -63,6 +67,34 @@ def test_un_error_de_la_api_llega_sin_cambios(api, cliente):
 def test_sin_api_responde_502(api, cliente):
     api["respuesta"] = OSError("sin red")
     assert cliente.get("/historial").json()["codigo"] == "api_no_disponible"
+
+
+def preguntar(cliente, ip):
+    return cliente.post("/consultas", json={"pregunta": "¿tramo B?"}, headers={"X-Forwarded-For": ip})
+
+
+def test_limita_las_consultas_por_ip(api, cliente, monkeypatch):
+    monkeypatch.setattr(interfaz, "CONSULTAS_POR_MINUTO", 2)
+    assert [preguntar(cliente, "1.1.1.1").status_code for _ in range(3)] == [200, 200, 429]
+    r = preguntar(cliente, "1.1.1.1")
+    assert r.json()["codigo"] == "demasiadas_consultas" and 1 <= int(r.headers["Retry-After"]) <= 60
+    assert preguntar(cliente, "2.2.2.2").status_code == 200
+
+
+def test_el_limite_no_se_evita_inventando_la_cabecera(api, cliente, monkeypatch):
+    monkeypatch.setattr(interfaz, "CONSULTAS_POR_MINUTO", 1)
+    assert preguntar(cliente, "9.9.9.1, 1.1.1.1").status_code == 200
+    assert preguntar(cliente, "9.9.9.2, 1.1.1.1").status_code == 429
+
+
+def test_pasado_el_minuto_se_puede_consultar_de_nuevo(api, cliente, monkeypatch):
+    ahora = [1000.0]
+    monkeypatch.setattr(interfaz, "CONSULTAS_POR_MINUTO", 1)
+    monkeypatch.setattr(interfaz.time, "monotonic", lambda: ahora[0])
+    assert interfaz.segundos_de_espera("1.1.1.1") == 0 and interfaz.segundos_de_espera("1.1.1.1") > 0
+    ahora[0] += 60
+    assert interfaz.segundos_de_espera("2.2.2.2") == 0 and "1.1.1.1" not in interfaz.recientes
+    assert interfaz.segundos_de_espera("1.1.1.1") == 0
 
 
 def test_la_pagina_no_inserta_texto_ajeno_como_html():
