@@ -8,6 +8,8 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 # Para cambiar la carpeta o los días: systemctl edit orientador-social-respaldo.service
+# systemd no define HOME, y git lo necesita para saber quién firma los commits
+Environment=HOME=/root
 Environment=RESPALDOS_DIR=/var/backups/orientador-social RESPALDOS_DIAS=14
 ExecStart=/root/code/orientador-social/scripts/respaldo_bd.sh crear
 # Solo si el respaldo salió bien
