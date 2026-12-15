@@ -21,6 +21,10 @@ logs/
 *.jsonl
 !docs/**/*.jsonl
 
+# Respaldos de la base: tienen preguntas de personas
+respaldos/
+*.dump
+
 # Archivos del sistema operativo y del editor
 .DS_Store
 Thumbs.db
