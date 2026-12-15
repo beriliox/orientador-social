@@ -1,0 +1,11 @@
+# Copiar a /etc/systemd/system/ (ver docs/respaldos.md)
+[Unit]
+Description=Respaldo diario de la base de datos de Orientador Social
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 America/Santiago
+# Si el servidor estaba apagado a esa hora, respalda al encender
+Persistent=true
+
+[Install]
+WantedBy=timers.target

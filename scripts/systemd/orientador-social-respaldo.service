@@ -1,0 +1,12 @@
+# Copiar a /etc/systemd/system/ (ver docs/respaldos.md)
+[Unit]
+Description=Respaldo de la base de datos de Orientador Social
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+# Para cambiar la carpeta o los días: systemctl edit orientador-social-respaldo.service
+Environment=RESPALDOS_DIR=/var/backups/orientador-social RESPALDOS_DIAS=14
+ExecStart=/root/code/orientador-social/scripts/respaldo_bd.sh crear
+TimeoutStartSec=30min
