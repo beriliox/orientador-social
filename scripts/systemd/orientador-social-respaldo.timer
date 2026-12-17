@@ -1,9 +1,10 @@
 # Copiar a /etc/systemd/system/ (ver docs/respaldos.md)
 [Unit]
-Description=Respaldo diario de la base de datos de Orientador Social
+Description=Respaldo cada 3 días de la base de datos de Orientador Social
 
 [Timer]
-OnCalendar=*-*-* 03:30:00 America/Santiago
+# Días 1, 4, 7… 28 y 31: la cuenta parte de nuevo cada mes, así que nunca pasan más de 3 días
+OnCalendar=*-*-1/3 00:00:00 America/Santiago
 # Si el servidor estaba apagado a esa hora, respalda al encender
 Persistent=true
 

@@ -101,7 +101,7 @@ crear() {
   avisar "Respaldo creado ($(du -h "$RESPALDO" | cut -f1))"
   echo "$RESPALDO"
   if ((RESPALDOS_DIAS > 0)); then   # solo después de un respaldo correcto
-    # Una hora menos: si no, el respaldo diario que justo cumple el plazo quedaría un día más
+    # Una hora menos: si no, el respaldo que justo cumple el plazo quedaría hasta la ejecución siguiente
     find "$RESPALDOS_DIR" -maxdepth 1 -type f \( -name 'orientador-*.dump' -o -name 'antes-de-restaurar-*.dump' \) \
       -mmin "+$((RESPALDOS_DIAS * 1440 - 60))" -print -delete | sed 's/^/Vencido, se borró: /' >&2
   fi
