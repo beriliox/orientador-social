@@ -4,6 +4,14 @@ Asistente que responde preguntas sobre **Fonasa, el Registro Social de Hogares, 
 
 **No hace trámites ni confirma derechos:** orienta con información publicada. No pide RUT ni correo.
 
+## Demo en línea
+
+**https://orientador-social.cecheverria.dev**
+
+Es esta misma aplicación, publicada para que quien evalúa el Gate 3 pueda probarla sin instalar nada. Admite hasta 10 consultas por minuto y cada respuesta puede tardar algunos segundos.
+
+Hay una pregunta de ejemplo por ruta en [Recorrido de una consulta](#recorrido-de-una-consulta). Para revisar la base de datos y los registros, hay que [instalarla](#instalar-y-ejecutar).
+
 ## Qué hace
 
 - Responde en forma de conversación, con citas numeradas; cada cita abre su texto en un panel al costado.
