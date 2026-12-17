@@ -246,4 +246,6 @@ La lista completa, con cómo se detectó cada una: [docs/limitaciones.md](docs/l
 
 ## Video de demostración
 
-Pendiente.
+[Ver el video: Orientador Social, Gate 3](docs/Orientador%20Social%20Gate%203.mp4) (10 min 50 s)
+
+> **Nota:** el video supera un poco el tiempo pedido. Preferí mantenerlo así porque, narrado por mí, explica el sistema de punta a punta: desde la inicialización del proyecto y el uso de la aplicación hasta el análisis de los registros (*logs*) que deja cada consulta.
