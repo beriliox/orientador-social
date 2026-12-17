@@ -46,9 +46,9 @@ Estas variables se escriben en el comando, como en el ejemplo; no se leen de `.e
 archivo="$(scripts/respaldo_bd.sh crear)" && scripts/respaldo_bd.sh verificar "$archivo"
 ```
 
-## Respaldo diario
+## Respaldo automático
 
-En el VPS, systemd respalda todos los días a las 03:30, hora de Chile, y lo sube a GitHub ([respaldos_github.md](respaldos_github.md)). Para instalarlo:
+En el VPS, systemd respalda cada 3 días a las 00:00, hora de Chile, y lo sube a GitHub ([respaldos_github.md](respaldos_github.md)). Son los días 1, 4, 7… 28 y 31 de cada mes; como la cuenta parte de nuevo cada mes, entre el 31 y el 1 pasa un solo día. Para instalarlo:
 
 ```bash
 cp scripts/systemd/orientador-social-respaldo.* /etc/systemd/system/
@@ -67,6 +67,10 @@ journalctl -u orientador-social-respaldo.service -n 20    # sus mensajes
 
 No hay avisos automáticos si un respaldo falla: conviene mirar el estado de vez en cuando. Los respaldos vencidos solo se borran después de crear uno nuevo, así que una falla no elimina los que ya había.
 
+Para cambiar el horario, edita `OnCalendar` en el archivo `.timer`, cópialo de nuevo y ejecuta `systemctl daemon-reload && systemctl restart orientador-social-respaldo.timer`.
+
+Los vencidos se borran al crear un respaldo nuevo. Con uno cada 3 días, duran entre 14 y 17 días en el servidor.
+
 ## Copia fuera del servidor
 
 Los respaldos están en el mismo servidor que la base: si se pierde el servidor, se pierden los dos. Por eso cada respaldo se sube también a un repositorio privado: [respaldos_github.md](respaldos_github.md). También puedes descargar uno desde tu equipo:
@@ -78,7 +82,7 @@ scp root@SERVIDOR:/var/backups/orientador-social/orientador-AAAAMMDDTHHMMSSZ.dum
 ## Privacidad
 
 - Los respaldos contienen alias, preguntas y respuestas. Solo los puede leer el usuario que los crea y git los ignora. No están cifrados: cuida las copias que descargues y mantén privado el repositorio.
-- Si una persona borra su historial, sus consultas siguen en los respaldos anteriores: 14 días en el servidor y **sin plazo en GitHub**. El texto de consentimiento lo dice; si cambias esto, cámbialo también ahí. Las copias descargadas no vencen solas.
+- Si una persona borra su historial, sus consultas siguen en los respaldos anteriores: unas 2 semanas en el servidor y **sin plazo en GitHub**. El texto de consentimiento lo dice; si cambias esto, cámbialo también ahí. Las copias descargadas no vencen solas.
 
 ## A mano, sin el script
 

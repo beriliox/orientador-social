@@ -8,7 +8,7 @@ Implementado el 15 de diciembre de 2026.
 
 ```mermaid
 flowchart TD
-    T["systemd: todos los días<br/>03:30, hora de Chile"] --> C["respaldo_bd.sh crear"]
+    T["systemd: cada 3 días<br/>00:00, hora de Chile"] --> C["respaldo_bd.sh crear"]
     M["A mano"] --> C
     C -->|pg_dump| B[("PostgreSQL<br/>contenedor db")]
     C --> D["/var/backups/orientador-social<br/>últimos 14 días"]
@@ -58,7 +58,7 @@ Los scripts se ejecutan directo desde el proyecto: un cambio en ellos vale de in
 2. Copia cada respaldo que falte y hace un commit por archivo.
 3. Hace `git push`. Nunca reescribe ni borra lo anterior.
 
-Compara lo que hay en la carpeta con lo que hay en el repositorio, así que un día sin conexión se recupera en la ejecución siguiente.
+Compara lo que hay en la carpeta con lo que hay en el repositorio, así que una falla de conexión se recupera en la ejecución siguiente.
 
 ### Restaurar
 
@@ -129,6 +129,6 @@ systemctl disable --now orientador-social-respaldo.timer
 ## Limitaciones
 
 - No hay aviso si un respaldo falla: hay que revisar `systemctl status orientador-social-respaldo.service`.
-- Se respalda una vez al día: ante una falla se puede perder hasta un día de datos.
+- Se respalda cada 3 días: ante una falla se pueden perder hasta 3 días de datos. Antes de un cambio importante, conviene respaldar a mano.
 - Las copias `antes-de-restaurar-*.dump` quedan solo en el servidor.
 - El repositorio crece con cada respaldo. Hoy pesan unos 7 KB cada uno; GitHub no acepta archivos de más de 100 MB.

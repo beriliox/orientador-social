@@ -2,7 +2,7 @@
 
 Cada respaldo se sube al repositorio privado [orientador-social-respaldos](https://github.com/beriliox/orientador-social-respaldos). Ahí se conservan todos: cada uno es un archivo con su fecha y un commit propio, y ninguno reemplaza a otro.
 
-En el VPS ocurre solo, todos los días, justo después del respaldo diario ([respaldos.md](respaldos.md)).
+En el VPS ocurre solo, cada 3 días, justo después del respaldo automático ([respaldos.md](respaldos.md)).
 
 ## Subir a mano
 
@@ -10,7 +10,7 @@ En el VPS ocurre solo, todos los días, justo después del respaldo diario ([res
 scripts/respaldo_bd.sh crear && scripts/subir_respaldos.sh
 ```
 
-El script sube todos los `orientador-*.dump` que falten. Si un día falla la conexión, al siguiente se sube también el pendiente. Hay 14 días de margen: después, el respaldo se borra del servidor.
+El script sube todos los `orientador-*.dump` que falten. Si una vez falla la conexión, en la siguiente se sube también el pendiente. Hay 14 días de margen: después, el respaldo se borra del servidor.
 
 Necesita que `git` tenga acceso de escritura al repositorio.
 

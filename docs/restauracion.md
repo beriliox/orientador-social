@@ -34,7 +34,7 @@ Antes del cambio se guarda la base actual como `antes-de-restaurar-….dump`, en
 scripts/respaldo_bd.sh restaurar /var/backups/orientador-social/antes-de-restaurar-AAAAMMDDTHHMMSSZ.dump
 ```
 
-También vence a los 14 días.
+También vence a los 14 días: se borra con el siguiente respaldo automático.
 
 ## Actualizar un respaldo antiguo
 
